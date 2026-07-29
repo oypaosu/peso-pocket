@@ -1,0 +1,10 @@
+{
+  "name": "Peso Pocket — Personal Budget",
+  "short_name": "Peso Pocket",
+  "description": "A private personal budget tracker for needs, wants, savings, and credit-card spending.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f4ee",
+  "theme_color": "#f6f4ee",
+  "orientation": "portrait-primary"
+}

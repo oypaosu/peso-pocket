@@ -1,5 +1,7 @@
 const CACHE_NAME = "peso-pocket-v1";
-const APP_SHELL = ["/", "/manifest.webmanifest"];
+const APP_ROOT = new URL("./", self.location).pathname;
+const MANIFEST_URL = new URL("manifest.webmanifest", self.location).pathname;
+const APP_SHELL = [APP_ROOT, MANIFEST_URL];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)));
@@ -24,6 +26,6 @@ self.addEventListener("fetch", (event) => {
         caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
         return response;
       })
-      .catch(() => caches.match(event.request).then((response) => response || caches.match("/")))
+      .catch(() => caches.match(event.request).then((response) => response || caches.match(APP_ROOT)))
   );
 });

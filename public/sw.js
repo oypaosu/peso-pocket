@@ -1,4 +1,4 @@
-const CACHE_NAME = "peso-pocket-v3";
+const CACHE_NAME = "peso-pocket-v4";
 const APP_ROOT = new URL("./", self.location).pathname;
 const MANIFEST_URL = new URL("manifest.webmanifest", self.location).pathname;
 const APP_SHELL = [APP_ROOT, MANIFEST_URL];
